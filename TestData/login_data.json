@@ -1,0 +1,82 @@
+[
+  {
+    "TestCaseName": "TC01_Normal_LibrarianLogin",
+    "Category": "Normal",
+    "Username": "thuthu01",
+    "Password": "MatKhau@123",
+    "ExpectedSuccess": true,
+    "ExpectedRole": "THỦ THƯ (ADMIN)",
+    "ExpectedErrorMessage": "",
+    "Description": "Ca thường: Đăng nhập thành công với tài khoản Thủ thư"
+  },
+  {
+    "TestCaseName": "TC02_Normal_ReaderLogin",
+    "Category": "Normal",
+    "Username": "docgia01",
+    "Password": "DocGia@123",
+    "ExpectedSuccess": true,
+    "ExpectedRole": "ĐỘC GIẢ (USER)",
+    "ExpectedErrorMessage": "",
+    "Description": "Ca thường: Đăng nhập thành công với tài khoản Độc giả"
+  },
+  {
+    "TestCaseName": "TC03_Boundary_UsernameWithLeadingTrailingSpaces",
+    "Category": "Boundary",
+    "Username": "  thuthu01  ",
+    "Password": "MatKhau@123",
+    "ExpectedSuccess": true,
+    "ExpectedRole": "THỦ THƯ (ADMIN)",
+    "ExpectedErrorMessage": "",
+    "Description": "Ca biên: Tên đăng nhập có khoảng trắng đầu/cuối được trim và đăng nhập thành công"
+  },
+  {
+    "TestCaseName": "TC04_Boundary_MinLengthPassword",
+    "Category": "Boundary",
+    "Username": "thuthu01",
+    "Password": "123456",
+    "ExpectedSuccess": false,
+    "ExpectedRole": "",
+    "ExpectedErrorMessage": "Tên đăng nhập hoặc mật khẩu không chính xác!",
+    "Description": "Ca biên: Nhập mật khẩu ở ngưỡng độ dài tối thiểu (6 ký tự) không khớp tài khoản mẫu"
+  },
+  {
+    "TestCaseName": "TC05_Boundary_CaseSensitiveUsername",
+    "Category": "Boundary",
+    "Username": "THUTHU01",
+    "Password": "MatKhau@123",
+    "ExpectedSuccess": false,
+    "ExpectedRole": "",
+    "ExpectedErrorMessage": "Tên đăng nhập hoặc mật khẩu không chính xác!",
+    "Description": "Ca biên: Tên đăng nhập viết hoa toàn bộ (hệ thống phân biệt hoa/thường)"
+  },
+  {
+    "TestCaseName": "TC06_Error_WrongPassword",
+    "Category": "Error",
+    "Username": "thuthu01",
+    "Password": "SaiMatKhau@999",
+    "ExpectedSuccess": false,
+    "ExpectedRole": "",
+    "ExpectedErrorMessage": "Tên đăng nhập hoặc mật khẩu không chính xác!",
+    "Description": "Ca lỗi: Nhập đúng tài khoản nhưng sai mật khẩu"
+  },
+  {
+    "TestCaseName": "TC07_Error_NonExistentUser",
+    "Category": "Error",
+    "Username": "nguoidung999",
+    "Password": "MatKhau@123",
+    "ExpectedSuccess": false,
+    "ExpectedRole": "",
+    "ExpectedErrorMessage": "Tên đăng nhập hoặc mật khẩu không chính xác!",
+    "Description": "Ca lỗi: Tài khoản không tồn tại trong hệ thống"
+  },
+  {
+    "TestCaseName": "TC08_Error_EmptyUsernameAndPassword",
+    "Category": "Error",
+    "Username": "",
+    "Password": "",
+    "ExpectedSuccess": false,
+    "ExpectedRole": "",
+    "ExpectedErrorMessage": "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!",
+    "Description": "Ca lỗi: Bỏ trống cả tên đăng nhập và mật khẩu"
+  }
+]

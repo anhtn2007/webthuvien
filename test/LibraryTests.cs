@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+using LibraryAutomationTests.Config;
+using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.UI;
@@ -12,7 +13,7 @@ namespace LibraryAutomationTests
         private IWebDriver driver = null!;
         private WebDriverWait wait = null!;
 
-        private const string BaseUrl = "http://localhost:5173";
+        private static string BaseUrl => ConfigReader.BaseUrl;
 
         private readonly By usernameInput = By.Id("username");
         private readonly By passwordInput = By.Id("password");
@@ -35,9 +36,15 @@ namespace LibraryAutomationTests
         {
             var options = new ChromeOptions();
             options.AddArgument("--window-size=1920,1080");
+            if (ConfigReader.Headless)
+            {
+                options.AddArgument("--headless=new");
+                options.AddArgument("--no-sandbox");
+                options.AddArgument("--disable-dev-shm-usage");
+            }
 
             driver = new ChromeDriver(options);
-            wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
+            wait = new WebDriverWait(driver, TimeSpan.FromSeconds(ConfigReader.TimeoutSeconds));
         }
 
         [TearDown]
