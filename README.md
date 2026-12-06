@@ -135,3 +135,5 @@ dotnet restore
 ```markdown
 ![GitHub Actions CI](docs/images/github-actions-ci.png)
 ```
+
+- **Kiem thu nghiep vu muon sach:** Xac nhan gioi han muon toi da 5 cuon sach/doc gia.
